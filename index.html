@@ -25,6 +25,7 @@
   body{font-family:"Segoe UI",-apple-system,system-ui,sans-serif;color:var(--txt);color-scheme:dark;
     background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)}
   .hidden{display:none!important}
+  button{font-family:inherit}
 
   #panel{position:fixed;top:24px;bottom:24px;width:var(--w);min-width:380px;
     background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -40,35 +41,51 @@
   .iconbtn:hover{background:rgba(255,255,255,.08);color:var(--txt)}
   #stats{display:flex;gap:14px;margin-top:14px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
   #stats b{color:var(--txt);font-weight:600}
-  #stats .late b{color:var(--red)}
+  #stats .late b{color:var(--red)} #stats .pri b{color:var(--amber)}
   #sync{margin-left:auto;display:flex;align-items:center;gap:5px}
   #sync i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block}
   #sync.ok i{background:var(--green)} #sync.pend i{background:var(--amber)}
 
-  .bar{display:flex;gap:6px;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
-  .chip{background:rgba(255,255,255,.06);border:1px solid transparent;color:var(--muted);
-    padding:5px 11px;border-radius:999px;font-size:12px;cursor:pointer;font-family:inherit}
-  .chip.on{background:rgba(94,234,212,.14);color:var(--accent);border-color:rgba(94,234,212,.35)}
+  /* Abas */
+  .bar{display:flex;gap:4px;padding:10px 16px;border-bottom:1px solid var(--line);align-items:center}
+  .tab{background:none;border:none;color:var(--muted);padding:7px 14px;border-radius:9px;font-size:14px;cursor:pointer;font-weight:600}
+  .tab:hover{background:rgba(255,255,255,.06);color:var(--txt)}
+  .tab.on{background:rgba(94,234,212,.14);color:var(--accent)}
   #add{margin-left:auto;background:var(--accent);color:#06201c;border:none;font-weight:600;
-    padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-family:inherit}
+    padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px}
 
-  #list{flex:1;overflow-y:auto;padding:10px 12px 20px;-webkit-overflow-scrolling:touch}
+  /* Lista com setas de rolagem */
+  #wrap{flex:1;display:flex;flex-direction:column;min-height:0}
+  .scr{flex:none;height:26px;border:none;background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:12px;
+    border-bottom:1px solid var(--line);transition:background .15s}
+  .scr:last-child{border-bottom:none;border-top:1px solid var(--line)}
+  .scr:hover:not(:disabled){background:rgba(94,234,212,.14);color:var(--accent)}
+  .scr:disabled{opacity:.25;cursor:default}
+  #list{flex:1;overflow-y:auto;padding:10px 12px 14px;-webkit-overflow-scrolling:touch;min-height:0}
   #list::-webkit-scrollbar{width:8px}
   #list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
   .empty{color:var(--muted);text-align:center;margin-top:40px;font-size:14px;line-height:1.6}
 
-  .task{display:flex;align-items:center;gap:8px;padding:7px 8px;margin-bottom:5px;border-radius:10px;
+  /* Tarefa (uma linha) */
+  .task{display:flex;align-items:center;gap:7px;padding:6px 8px;margin-bottom:5px;border-radius:10px;
     background:rgba(255,255,255,.045);border:1px solid var(--line);white-space:nowrap}
   .task:hover{background:rgba(255,255,255,.08)}
   .task.late{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.25)}
+  .task.star{border-left:3px solid var(--amber)}
   .task.done{opacity:.45}
   .task.done .text{text-decoration:line-through}
-  .task.dragging{opacity:.6;background:rgba(94,234,212,.12);border-color:rgba(94,234,212,.4);position:relative;z-index:2}
-  .handle{cursor:grab;color:#6b7689;font-size:14px;padding:4px 3px;user-select:none;-webkit-user-select:none;letter-spacing:-2px;touch-action:none}
+  .task.dragging{opacity:.6;background:rgba(94,234,212,.12);border-color:rgba(94,234,212,.4)}
+  .handle{display:none;cursor:grab;color:#6b7689;font-size:14px;padding:4px 3px;user-select:none;-webkit-user-select:none;letter-spacing:-2px;touch-action:none}
+  .mv{flex:none;display:flex;flex-direction:column;gap:1px}
+  .mv button{background:none;border:none;color:#6b7689;font-size:8px;line-height:1;width:16px;height:11px;cursor:pointer;border-radius:3px}
+  .mv button:hover{background:rgba(94,234,212,.2);color:var(--accent)}
   .check{appearance:none;-webkit-appearance:none;flex:none;width:17px;height:17px;border:2px solid var(--muted);border-radius:5px;cursor:pointer;display:grid;place-content:center}
   .check:checked{background:var(--green);border-color:var(--green)}
   .check:checked::after{content:"✓";color:#06200f;font-size:11px;font-weight:700}
-  .folder{flex:none;background:none;border:none;cursor:pointer;font-size:17px;line-height:1;padding:2px 3px;border-radius:6px;filter:grayscale(1) opacity(.35)}
+  .starbtn{flex:none;background:none;border:none;cursor:pointer;font-size:16px;line-height:1;padding:1px 2px;color:#4b5565;border-radius:6px}
+  .starbtn:hover{color:#c9a227}
+  .starbtn.on{color:var(--amber);text-shadow:0 0 8px rgba(251,191,36,.5)}
+  .folder{flex:none;background:none;border:none;cursor:pointer;font-size:16px;line-height:1;padding:2px 3px;border-radius:6px;filter:grayscale(1) opacity(.35)}
   .folder.has{filter:none}
   .folder:hover{background:rgba(255,255,255,.1);filter:none}
   .due{flex:none;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);
@@ -81,19 +98,52 @@
     outline:none;border-radius:6px;padding:3px 5px;text-overflow:ellipsis}
   .text:focus{background:rgba(255,255,255,.07)}
   .text::placeholder{color:#6b7689}
-  .del{flex:none;opacity:0;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:3px 6px;border-radius:6px;font-family:inherit}
-  .task:hover .del{opacity:1}
+  .del{flex:none;opacity:0;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:3px 6px;border-radius:6px}
+  .task:hover .del,.link:hover .del,.link:hover .edit{opacity:1}
   .del:hover{background:rgba(248,113,113,.15);color:var(--red)}
   .del.confirm{opacity:1;background:var(--red);color:#fff}
+  .doneToggle{margin:12px 4px 6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;display:inline-block;padding:4px 8px;border-radius:6px}
+  .doneToggle:hover{background:rgba(255,255,255,.06);color:var(--txt)}
 
+  /* Links */
+  .link{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:5px;border-radius:10px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line)}
+  .link:hover{background:rgba(255,255,255,.09)}
+  .lopen{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:none;color:inherit;text-align:left}
+  .licon{font-size:20px;flex:none}
+  .lbody{min-width:0}
+  .lname{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .laddr{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Consolas,monospace}
+  .edit{flex:none;opacity:0;background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:3px 6px;border-radius:6px}
+  .edit:hover{background:rgba(255,255,255,.1);color:var(--txt)}
+
+  /* Caixa de edição */
   #pop{position:fixed;z-index:10;display:none;background:#1a2030;border:1px solid rgba(255,255,255,.15);
-    border-radius:10px;padding:10px;width:340px;max-width:calc(100vw - 16px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+    border-radius:10px;padding:12px;width:360px;max-width:calc(100vw - 16px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
   #pop.open{display:block}
-  #pop label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
-  #popInput{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);
-    border-radius:6px;padding:6px 8px;font-family:Consolas,monospace;font-size:12px;outline:none}
-  #pop .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+  #pop h4{font-size:13px;margin-bottom:8px;font-weight:600}
+  #pop label{font-size:12px;color:var(--muted);display:block;margin:6px 0 4px}
+  #pop input{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);
+    border-radius:6px;padding:6px 8px;font-size:13px;outline:none;font-family:inherit}
+  #pop input.mono{font-family:Consolas,monospace;font-size:12px}
+  #pop .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
 
+  button.due{text-align:left}
+  /* Calendário próprio */
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .cal-h b{font-size:14px;text-transform:capitalize}
+  .cal-h button,.cal-q button{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);border-radius:6px;cursor:pointer}
+  .cal-h button{width:30px;height:28px}
+  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  .cal-g span{font-size:11px;color:var(--muted);padding:2px 0}
+  .cal-g button{height:32px;border:none;border-radius:6px;background:rgba(255,255,255,.04);color:var(--txt);cursor:pointer;font-size:13px}
+  .cal-g button:hover{background:rgba(94,234,212,.2)}
+  .cal-g button.out{visibility:hidden}
+  .cal-g button.today{outline:1px solid var(--amber);color:var(--amber)}
+  .cal-g button.sel{background:var(--accent);color:#06201c;font-weight:700}
+  .cal-q{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+  .cal-q button{padding:5px 9px;font-size:12px}
+  .cal-q button.clr{margin-left:auto;color:var(--red)}
   #toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#1a2030;border:1px solid var(--line);
     padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
   #toast.show{opacity:1}
@@ -105,19 +155,18 @@
   .sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}
   .sw.on{border-color:#fff}
   .small{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);
-    padding:4px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-family:inherit}
+    padding:4px 10px;border-radius:8px;cursor:pointer;font-size:12px}
   .small:hover{background:rgba(255,255,255,.14)}
   .small.on{background:rgba(94,234,212,.14);color:var(--accent);border-color:rgba(94,234,212,.35)}
   .small.primary{background:var(--accent);color:#06201c;border-color:var(--accent);font-weight:600}
 
-  /* Login */
   #login{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px;gap:12px}
   #login h1{font-size:28px;font-weight:300;margin-bottom:6px}
   #login p{color:var(--muted);font-size:13px;margin-bottom:8px}
   #login input{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);border-radius:10px;
     padding:12px 14px;font-size:16px;font-family:inherit;outline:none}
   #login input:focus{border-color:rgba(94,234,212,.5)}
-  #login button{background:var(--accent);color:#06201c;border:none;font-weight:600;border-radius:10px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit}
+  #login button{background:var(--accent);color:#06201c;border:none;font-weight:600;border-radius:10px;padding:12px;font-size:15px;cursor:pointer}
   #loginErr{color:var(--red);font-size:13px;min-height:18px}
   #loading{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)}
 
@@ -127,19 +176,20 @@
       padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:rgba(14,18,26,.72)}
     header{padding:16px 18px 12px}
     #clock{font-size:32px}
-    .bar{padding:10px 14px}
+    .bar{padding:10px 12px}
+    .scr{display:none}
     #list{padding:10px 10px 40px}
     .task{flex-wrap:wrap;padding:10px;gap:8px 10px}
+    .task .handle{display:inline-block;font-size:18px;padding:4px 6px}
+    .task .mv{display:none}
     .text{flex-basis:100%;order:10;font-size:16px;white-space:normal;padding:4px 4px 0}
     .due{font-size:16px;width:150px;padding:3px 6px}
-    .chip{padding:5px 9px}
-    .bar{gap:5px}
     .check{width:22px;height:22px}
-    .folder{font-size:20px}
-    .handle{font-size:18px;padding:4px 6px}
-    .del{opacity:.6;font-size:15px;margin-left:auto}
+    .folder,.starbtn{font-size:20px}
+    .del,.edit{opacity:.6;font-size:15px}
+    .task .del{margin-left:auto}
     .only-desk{display:none!important}
-    #popInput{font-size:16px}
+    #pop input{font-size:16px}
   }
 </style>
 </head>
@@ -187,25 +237,19 @@
   </div>
 
   <div class="bar hidden" id="bar">
-    <button class="chip" data-f="open">Em aberto</button>
-    <button class="chip" data-f="late">Pendentes</button>
-    <button class="chip" data-f="done">Concluídas</button>
-    <button class="chip" data-f="all">Todas</button>
+    <button class="tab" data-tab="tasks">Tarefas</button>
+    <button class="tab" data-tab="links">Links</button>
     <button id="add">+ Nova</button>
   </div>
 
-  <div id="list" class="hidden"></div>
-</div>
-
-<div id="pop">
-  <label>Endereço da pasta (ex.: \\servidor\projetos\cliente)</label>
-  <input id="popInput" spellcheck="false" autocapitalize="off" autocorrect="off">
-  <div class="acts">
-    <button class="small" id="popClear">Limpar</button>
-    <button class="small" id="popCancel">Cancelar</button>
-    <button class="small primary" id="popSave">Salvar</button>
+  <div id="wrap" class="hidden">
+    <button class="scr" id="scrUp" title="Rolar para cima">▲</button>
+    <div id="list"></div>
+    <button class="scr" id="scrDown" title="Rolar para baixo">▼</button>
   </div>
 </div>
+
+<div id="pop"></div>
 <div id="toast"></div>
 
 <script type="module">
@@ -238,7 +282,8 @@ function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const isLate = t => !t.done && t.due && t.due < todayStr();
 const isToday = t => !t.done && t.due === todayStr();
 let toastT; function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2800);}
-const fail = e => { console.error(e); toast('Erro ao salvar: ' + (e.code || e.message)); };
+const fail = e => { console.error(e); toast(e.code === 'permission-denied' ? 'Sem permissão: atualize as Regras do Firestore.' : 'Erro ao salvar: ' + (e.code || e.message)); };
+const byOrder = (a,b) => (a.order||0) - (b.order||0);
 
 /* ---------- Preferências visuais (por aparelho) ---------- */
 const VKEY = 'agenda-visual';
@@ -250,8 +295,9 @@ const BGS = {
   g5:'linear-gradient(135deg,#111 0%,#1f2937 100%)',
   g6:'linear-gradient(135deg,#0c4a6e 0%,#0369a1 50%,#38bdf8 100%)'
 };
-let vis = { w:33, side:'right', bg:'g1', img:null, filter:'open' };
+let vis = { w:33, side:'right', bg:'g1', img:null, tab:'tasks', showDone:false };
 try { Object.assign(vis, JSON.parse(localStorage.getItem(VKEY)) || {}); } catch(e){}
+if (!['tasks','links'].includes(vis.tab)) vis.tab = 'tasks';
 function saveVis(){ try{ localStorage.setItem(VKEY, JSON.stringify(vis)); } catch(e){ if(vis.img){ vis.img=null; applyVis(); toast('Imagem grande demais, escolha uma menor.'); } } }
 function applyVis(){
   document.documentElement.style.setProperty('--w', vis.w + 'vw');
@@ -263,34 +309,41 @@ function applyVis(){
 }
 
 /* ---------- Dados ---------- */
-let user = null, col = null, unsub = null;
-let tasks = [];
+let user = null, tcol = null, lcol = null, unsubs = [];
+let tasks = [], links = [];
 let pendingRender = false, pendingFocus = null;
 const list = $('#list');
 
 function show(which){
   $('#loading').classList.toggle('hidden', which!=='loading');
   $('#login').classList.toggle('hidden', which!=='login');
-  ['#bar','#list','#gear'].forEach(s=>$(s).classList.toggle('hidden', which!=='app'));
+  ['#bar','#wrap','#gear'].forEach(s=>$(s).classList.toggle('hidden', which!=='app'));
   if (which!=='app') $('#settings').classList.remove('open');
+}
+function setSync(meta){
+  const s = $('#sync'); if (!s) return;
+  s.className = meta.hasPendingWrites ? 'pend' : meta.fromCache ? '' : 'ok';
+  s.lastChild.textContent = meta.hasPendingWrites ? 'sincronizando…' : meta.fromCache ? 'offline' : 'sincronizado';
 }
 
 onAuthStateChanged(auth, u => {
-  if (unsub) { unsub(); unsub = null; }
-  user = u; tasks = [];
+  unsubs.forEach(f=>f()); unsubs = [];
+  user = u; tasks = []; links = [];
   if (!u) { show('login'); renderStats(); return; }
   $('#who').textContent = u.email;
-  col = collection(db, 'users', u.uid, 'tasks');
+  tcol = collection(db, 'users', u.uid, 'tasks');
+  lcol = collection(db, 'users', u.uid, 'links');
   show('app'); render();
-  unsub = onSnapshot(query(col, orderBy('order')), { includeMetadataChanges:true }, snap => {
-    tasks = snap.docs.map(d => ({ id:d.id, text:'', due:'', folder:'', done:false, order:0, ...d.data() }));
-    const s = $('#sync');
-    if (s) {
-      s.className = snap.metadata.hasPendingWrites ? 'pend' : snap.metadata.fromCache ? '' : 'ok';
-      s.lastChild.textContent = snap.metadata.hasPendingWrites ? 'sincronizando…' : snap.metadata.fromCache ? 'offline' : 'sincronizado';
-    }
+  const onErr = e => { console.error(e); toast('Sem permissão para ler os dados. Atualize as Regras do Firestore.'); };
+  unsubs.push(onSnapshot(query(tcol, orderBy('order')), { includeMetadataChanges:true }, snap => {
+    tasks = snap.docs.map(d => ({ id:d.id, text:'', due:'', folder:'', done:false, star:false, order:0, ...d.data() }));
+    setSync(snap.metadata);
     if (busy()) pendingRender = true; else render();
-  }, e => { console.error(e); toast('Sem permissão para ler as tarefas. Verifique as regras do Firestore.'); });
+  }, onErr));
+  unsubs.push(onSnapshot(query(lcol, orderBy('order')), snap => {
+    links = snap.docs.map(d => ({ id:d.id, name:'', addr:'', order:0, ...d.data() }));
+    if (vis.tab==='links') { if (busy()) pendingRender = true; else render(); }
+  }, onErr));
 });
 
 $('#login').addEventListener('submit', async e => {
@@ -301,165 +354,307 @@ $('#login').addEventListener('submit', async e => {
     $('#loginErr').textContent =
       c.includes('invalid') || c.includes('wrong-password') || c.includes('user-not-found') ? 'E-mail ou senha incorretos.' :
       c.includes('network') ? 'Sem conexão com a internet.' :
-      c.includes('too-many') ? 'Muitas tentativas. Aguarde um pouco.' :
-      c.includes('operation-not-allowed') ? 'Ative “E-mail/senha” no Authentication do Firebase.' : 'Não foi possível entrar (' + c + ').';
+      c.includes('too-many') ? 'Muitas tentativas. Aguarde um pouco.' : 'Não foi possível entrar (' + c + ').';
   }
 });
 $('#logout').onclick = () => signOut(auth);
 
-const upd = (id, fields) => updateDoc(doc(col, id), { ...fields, updated: serverTimestamp() }).catch(fail);
+const updT = (id, f) => updateDoc(doc(tcol, id), { ...f, updated: serverTimestamp() }).catch(fail);
+const updL = (id, f) => updateDoc(doc(lcol, id), { ...f, updated: serverTimestamp() }).catch(fail);
 
 /* ---------- Renderização ---------- */
-function busy(){ return !!drag || (document.activeElement && document.activeElement.closest && !!document.activeElement.closest('#list') && document.activeElement.classList.contains('text')) || $('#pop').classList.contains('open'); }
-
-function visible(){
-  const f = vis.filter;
-  return tasks.filter(t => f==='all' ? true : f==='done' ? t.done : f==='late' ? isLate(t) : !t.done);
+function busy(){
+  const a = document.activeElement;
+  return !!drag || $('#pop').classList.contains('open') || (a && a.closest && !!a.closest('#list') && a.classList.contains('text'));
 }
 function render(){
   pendingRender = false;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.f===vis.filter));
-  const items = visible();
-  if (!items.length) {
-    list.innerHTML = `<div class="empty">${tasks.length ? 'Nada por aqui.' : 'Nenhuma tarefa ainda.<br>Toque em “+ Nova” para começar.'}</div>`;
-  } else {
-    list.innerHTML = items.map(t => `
-      <div class="task ${t.done?'done':isLate(t)?'late':isToday(t)?'today':''}" data-id="${t.id}">
-        <span class="handle" title="Arraste para mudar a ordem">⋮⋮</span>
-        <input type="checkbox" class="check" ${t.done?'checked':''} title="Concluir">
-        <button class="folder ${t.folder?'has':''}" title="${t.folder ? esc(t.folder)+'\n(clique: abrir • botão direito: editar)' : 'Clique para definir a pasta'}">📁</button>
-        <input type="date" class="due ${t.due?'':'empty-date'}" value="${esc(t.due)}" title="Data de entrega">
-        ${isLate(t) ? '<span class="badge">Pendente</span>' : ''}
-        <input class="text" value="${esc(t.text)}" placeholder="Descreva a tarefa" title="${esc(t.text)}" enterkeyhint="done">
-        <button class="del" title="Excluir">✕</button>
-      </div>`).join('');
-  }
-  renderStats();
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===vis.tab));
+  $('#add').textContent = vis.tab==='tasks' ? '+ Nova' : '+ Link';
+  const keep = list.scrollTop;
+  list.innerHTML = vis.tab==='tasks' ? tasksHtml() : linksHtml();
+  list.scrollTop = keep;
+  renderStats(); updateScroll();
   if (pendingFocus) {
     const el = list.querySelector(`[data-id="${pendingFocus}"] .text`);
     if (el) { el.focus(); pendingFocus = null; }
   }
 }
+function taskRow(t){
+  return `<div class="task ${t.done?'done':isLate(t)?'late':isToday(t)?'today':''} ${t.star&&!t.done?'star':''}" data-id="${t.id}">
+    <span class="handle" title="Arraste para mudar a ordem">⋮⋮</span>
+    <span class="mv"><button class="up" title="Subir">▲</button><button class="down" title="Descer">▼</button></span>
+    <input type="checkbox" class="check" ${t.done?'checked':''} title="Concluir">
+    <button class="starbtn ${t.star?'on':''}" title="Prioridade">★</button>
+    <button class="folder ${t.folder?'has':''}" title="${t.folder ? esc(t.folder)+'\n(clique: abrir • botão direito: editar)' : 'Clique para definir a pasta'}">📁</button>
+    ${isMobile
+      ? `<input type="date" class="due ${t.due?'':'empty-date'}" value="${esc(t.due)}" title="Data de entrega">`
+      : `<button class="due ${t.due?'':'empty-date'}" title="Data de entrega">📅 ${t.due ? fmtDate(t.due) : 'sem data'}</button>`}
+    ${isLate(t) ? '<span class="badge">Pendente</span>' : ''}
+    <input class="text" value="${esc(t.text)}" placeholder="Descreva a tarefa" title="${esc(t.text)}" enterkeyhint="done">
+    <button class="del" title="Excluir">✕</button>
+  </div>`;
+}
+function tasksHtml(){
+  const open = tasks.filter(t=>!t.done), done = tasks.filter(t=>t.done);
+  let h = open.length ? open.map(taskRow).join('') :
+    `<div class="empty">${tasks.length ? 'Tudo concluído! 🎉' : 'Nenhuma tarefa ainda.<br>Clique em “+ Nova” para começar.'}</div>`;
+  if (done.length) {
+    h += `<div class="doneToggle" id="doneToggle">${vis.showDone?'▾':'▸'} Concluídas (${done.length})</div>`;
+    if (vis.showDone) h += done.map(taskRow).join('');
+  }
+  return h;
+}
+function linkIcon(a){
+  if (/^https?:\/\//i.test(a)) return '🌐';
+  if (/\.html?$/i.test(a)) return '🧮';
+  if (/\.[a-z0-9]{2,5}$/i.test(a)) return '📄';
+  return '📁';
+}
+function linksHtml(){
+  if (!links.length) return `<div class="empty">Nenhum link ainda.<br>Clique em “+ Link” para adicionar sites,<br>arquivos .html ou pastas de trabalho.</div>`;
+  return links.map(l => `<div class="link" data-id="${l.id}">
+    <span class="mv"><button class="up" title="Subir">▲</button><button class="down" title="Descer">▼</button></span>
+    <button class="lopen" title="Abrir: ${esc(l.addr)}">
+      <span class="licon">${linkIcon(l.addr)}</span>
+      <span class="lbody"><div class="lname">${esc(l.name || l.addr)}</div><div class="laddr">${esc(l.addr)}</div></span>
+    </button>
+    <button class="edit" title="Editar">✎</button>
+    <button class="del" title="Excluir">✕</button>
+  </div>`).join('');
+}
 function renderStats(){
-  const syncHtml = '<span id="sync"><i></i><span>conectando…</span></span>';
   const prev = $('#sync');
   if (!user) { $('#stats').innerHTML = ''; return; }
   const open = tasks.filter(t=>!t.done);
-  $('#stats').innerHTML = `<span><b>${open.length}</b> em aberto</span><span><b>${open.filter(isToday).length}</b> para hoje</span><span class="late"><b>${open.filter(isLate).length}</b> pendentes</span>` + syncHtml;
+  $('#stats').innerHTML = `<span><b>${open.length}</b> em aberto</span><span><b>${open.filter(isToday).length}</b> para hoje</span><span class="late"><b>${open.filter(isLate).length}</b> pendentes</span><span class="pri"><b>${open.filter(t=>t.star).length}</b> ★</span><span id="sync"><i></i><span>conectando…</span></span>`;
   if (prev) { const s=$('#sync'); s.className = prev.className; s.lastChild.textContent = prev.lastChild.textContent; }
 }
 list.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !busy()) render(); }, 60));
 
-/* ---------- Edição ---------- */
-const find = el => tasks.find(t => t.id === el.closest('.task')?.dataset.id);
+/* ---------- Setas de rolagem ---------- */
+function updateScroll(){
+  $('#scrUp').disabled = list.scrollTop <= 2;
+  $('#scrDown').disabled = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
+}
+list.addEventListener('scroll', updateScroll);
+window.addEventListener('resize', updateScroll);
+$('#scrUp').onclick = () => list.scrollBy({ top: -list.clientHeight * .7, behavior:'smooth' });
+$('#scrDown').onclick = () => list.scrollBy({ top: list.clientHeight * .7, behavior:'smooth' });
+
+/* ---------- Mover (setas ▲▼) ---------- */
+function move(arr, item, dir, colRef){
+  const i = arr.indexOf(item), j = i + dir;
+  if (i < 0 || j < 0 || j >= arr.length) return;
+  const other = arr[j], batch = writeBatch(db);
+  if (item.order === other.order) {
+    const all = (colRef===tcol ? tasks : links);
+    all.sort(byOrder).forEach((x,k)=>{ x.order = k; });
+  }
+  [item.order, other.order] = [other.order, item.order];
+  (colRef===tcol ? tasks : links).forEach(x => batch.update(doc(colRef, x.id), { order: x.order }));
+  batch.commit().catch(fail);
+  (colRef===tcol ? tasks : links).sort(byOrder);
+  render();
+}
+
+/* ---------- Eventos da lista ---------- */
+const findT = el => tasks.find(t => t.id === el.closest('.task')?.dataset.id);
+const findL = el => links.find(l => l.id === el.closest('.link')?.dataset.id);
 const textTimers = {};
 list.addEventListener('input', e => {
   if (!e.target.classList.contains('text')) return;
-  const t = find(e.target); t.text = e.target.value; e.target.title = t.text;
+  const t = findT(e.target); t.text = e.target.value; e.target.title = t.text;
   clearTimeout(textTimers[t.id]);
-  textTimers[t.id] = setTimeout(() => upd(t.id, { text: t.text }), 500);
+  textTimers[t.id] = setTimeout(() => updT(t.id, { text: t.text }), 500);
 });
 list.addEventListener('change', e => {
-  const t = find(e.target); if (!t) return;
-  if (e.target.classList.contains('check')) { t.done = e.target.checked; upd(t.id, { done: t.done }); }
-  else if (e.target.classList.contains('due')) { t.due = e.target.value; upd(t.id, { due: t.due }); }
+  const t = findT(e.target); if (!t) return;
+  if (e.target.classList.contains('check')) { t.done = e.target.checked; updT(t.id, { done: t.done }); }
+  else if (e.target.classList.contains('due')) { t.due = e.target.value; updT(t.id, { due: t.due }); }
   else return;
   render();
 });
 list.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.classList.contains('text')) e.target.blur(); });
 list.addEventListener('click', e => {
+  if (e.target.id === 'doneToggle') { vis.showDone = !vis.showDone; saveVis(); render(); return; }
   const b = e.target.closest('button'); if (!b) return;
-  const t = find(b); if (!t) return;
-  if (b.classList.contains('folder')) { t.folder ? openFolder(t.folder) : editFolder(t, b); }
-  if (b.classList.contains('del')) {
-    if (b.classList.contains('confirm')) { deleteDoc(doc(col, t.id)).catch(fail); }
-    else { b.classList.add('confirm'); b.textContent = 'Excluir?';
-      setTimeout(() => { if (b.isConnected) { b.classList.remove('confirm'); b.textContent = '✕'; } }, 2500); }
+  const t = findT(b), l = findL(b);
+  if (t) {
+    const group = tasks.filter(x => x.done === t.done);
+    if (b.classList.contains('up')) move(group, t, -1, tcol);
+    else if (b.classList.contains('down')) move(group, t, 1, tcol);
+    else if (b.classList.contains('starbtn')) { t.star = !t.star; updT(t.id, { star: t.star }); render(); }
+    else if (b.classList.contains('folder')) { t.folder ? openTarget(t.folder) : editFolder(t, b); }
+    else if (b.classList.contains('due')) openCal(t, b);
+    else if (b.classList.contains('del')) confirmDel(b, () => deleteDoc(doc(tcol, t.id)).catch(fail));
+  } else if (l) {
+    if (b.classList.contains('up')) move(links, l, -1, lcol);
+    else if (b.classList.contains('down')) move(links, l, 1, lcol);
+    else if (b.classList.contains('lopen')) openTarget(l.addr);
+    else if (b.classList.contains('edit')) editLink(l, b);
+    else if (b.classList.contains('del')) confirmDel(b, () => deleteDoc(doc(lcol, l.id)).catch(fail));
   }
 });
 list.addEventListener('contextmenu', e => {
   const b = e.target.closest('.folder'); if (!b) return;
-  e.preventDefault(); editFolder(find(b), b);
+  e.preventDefault(); editFolder(findT(b), b);
+});
+function confirmDel(b, go){
+  if (b.classList.contains('confirm')) { go(); return; }
+  b.classList.add('confirm'); b.textContent = 'Excluir?';
+  setTimeout(() => { if (b.isConnected) { b.classList.remove('confirm'); b.textContent = '✕'; } }, 2500);
+}
+
+$('#add').onclick = e => {
+  if (vis.tab === 'tasks') {
+    const ref = doc(tcol);
+    const minOrder = tasks.length ? Math.min(...tasks.map(t=>t.order||0)) : 0;
+    pendingFocus = ref.id;
+    setDoc(ref, { text:'', due:'', folder:'', done:false, star:false, order:minOrder-1, created: serverTimestamp(), updated: serverTimestamp() }).catch(fail);
+    list.scrollTop = 0;
+  } else editLink(null, e.target);
+};
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { vis.tab = t.dataset.tab; saveVis(); list.scrollTop = 0; render(); });
+
+/* ---------- Caixa de edição (pasta / link) ---------- */
+let popSave = null;
+function openPop(anchor, title, fields, onSave, onClear){
+  const pop = $('#pop');
+  pop.style.width = '';
+  pop.innerHTML = `<h4>${title}</h4>` + fields.map((f,i)=>`<label>${f.label}</label><input data-k="${f.key}" class="${f.mono?'mono':''}" value="${esc(f.value)}" placeholder="${esc(f.ph||'')}" spellcheck="false" autocapitalize="off" autocorrect="off">`).join('') +
+    `<div class="acts">${onClear?'<button class="small" data-a="clear">Limpar</button>':''}<button class="small" data-a="cancel">Cancelar</button><button class="small primary" data-a="save">Salvar</button></div>`;
+  pop.classList.add('open');
+  const r = anchor.getBoundingClientRect();
+  pop.style.top = Math.max(8, Math.min(r.bottom + 6, innerHeight - pop.offsetHeight - 8)) + 'px';
+  pop.style.left = Math.max(8, Math.min(r.left - 200, innerWidth - pop.offsetWidth - 8)) + 'px';
+  popSave = () => { const v = {}; pop.querySelectorAll('input').forEach(i => v[i.dataset.k] = i.value.trim().replace(/^"|"$/g,'')); onSave(v); };
+  pop.onclick = ev => {
+    const a = ev.target.dataset.a; if (!a) return;
+    if (a==='save') popSave(); if (a==='clear') onClear();
+    closePop();
+  };
+  pop.onkeydown = ev => { if (ev.key==='Enter') { popSave(); closePop(); } if (ev.key==='Escape') closePop(); };
+  const first = pop.querySelector('input'); first.focus(); first.select();
+}
+function closePop(){ $('#pop').classList.remove('open'); popSave = null; render(); }
+document.addEventListener('mousedown', e => {
+  if ($('#pop').classList.contains('open') && !e.target.closest('#pop') && !e.target.closest('.folder,.edit,#add,.due')) closePop();
 });
 
-$('#add').onclick = () => {
-  const ref = doc(col);
-  const minOrder = tasks.length ? Math.min(...tasks.map(t=>t.order||0)) : 0;
-  if (vis.filter !== 'all') { vis.filter = 'open'; saveVis(); }
-  pendingFocus = ref.id;
-  setDoc(ref, { text:'', due:'', folder:'', done:false, order:minOrder-1, created: serverTimestamp(), updated: serverTimestamp() }).catch(fail);
-  list.scrollTop = 0;
-};
-document.querySelectorAll('.chip').forEach(c => c.onclick = () => { vis.filter = c.dataset.f; saveVis(); render(); });
-
-/* ---------- Pasta ---------- */
-let popTask = null;
+/* ---------- Calendário (clique, funciona no Lively) ---------- */
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function fmtDate(s){ const [y,m,d] = s.split('-'); return `${d}/${m}/${y.slice(2)}`; }
+function openCal(t, anchor){
+  const pop = $('#pop');
+  let cur = t.due ? new Date(t.due + 'T12:00') : new Date();
+  cur = new Date(cur.getFullYear(), cur.getMonth(), 1);
+  const setDue = v => { t.due = v; updT(t.id, { due: v }); closePop(); };
+  const draw = () => {
+    const y = cur.getFullYear(), m = cur.getMonth(), first = new Date(y, m, 1).getDay(), days = new Date(y, m+1, 0).getDate();
+    let cells = '';
+    for (let i = 0; i < first; i++) cells += '<button class="out" tabindex="-1"></button>';
+    for (let d = 1; d <= days; d++) {
+      const s = ymd(new Date(y, m, d));
+      cells += `<button data-d="${s}" class="${s===todayStr()?'today':''} ${s===t.due?'sel':''}">${d}</button>`;
+    }
+    pop.innerHTML = `<div class="cal-h"><button data-nav="-1">◀</button><b>${MESES[m]} ${y}</b><button data-nav="1">▶</button></div>
+      <div class="cal-g">${['D','S','T','Q','Q','S','S'].map(w=>`<span>${w}</span>`).join('')}${cells}</div>
+      <div class="cal-q"><button data-q="0">Hoje</button><button data-q="1">Amanhã</button><button data-q="7">+7 dias</button><button class="clr" data-q="clear">Limpar</button></div>`;
+  };
+  draw();
+  pop.classList.add('open');
+  pop.style.width = '280px';
+  const r = anchor.getBoundingClientRect();
+  pop.style.top = Math.max(8, Math.min(r.bottom + 6, innerHeight - pop.offsetHeight - 8)) + 'px';
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + 'px';
+  pop.onkeydown = ev => { if (ev.key==='Escape') closePop(); };
+  pop.onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.nav) { cur = new Date(cur.getFullYear(), cur.getMonth() + +b.dataset.nav, 1); draw(); }
+    else if (b.dataset.d) setDue(b.dataset.d);
+    else if (b.dataset.q === 'clear') setDue('');
+    else if (b.dataset.q) { const d = new Date(); d.setDate(d.getDate() + +b.dataset.q); setDue(ymd(d)); }
+  };
+}
 function editFolder(t, anchor){
-  popTask = t; const r = anchor.getBoundingClientRect(), pop = $('#pop');
-  $('#popInput').value = t.folder || ''; pop.classList.add('open');
-  pop.style.top = Math.min(r.bottom + 6, innerHeight - 130) + 'px';
-  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 350)) + 'px';
-  $('#popInput').focus(); $('#popInput').select();
+  openPop(anchor, 'Pasta da tarefa', [{key:'folder', label:'Endereço (ex.: \\\\servidor\\projetos\\cliente)', value:t.folder||'', mono:true}],
+    v => { t.folder = v.folder; updT(t.id, { folder: v.folder }); },
+    () => { t.folder = ''; updT(t.id, { folder: '' }); });
 }
-function closePop(){ $('#pop').classList.remove('open'); popTask = null; if (pendingRender) render(); }
-$('#popSave').onclick = () => { if (popTask) { const v = $('#popInput').value.trim().replace(/^"|"$/g,''); popTask.folder = v; upd(popTask.id, { folder: v }); } closePop(); render(); };
-$('#popClear').onclick = () => { if (popTask) { popTask.folder = ''; upd(popTask.id, { folder: '' }); } closePop(); render(); };
-$('#popCancel').onclick = closePop;
-$('#popInput').addEventListener('keydown', e => { if (e.key==='Enter') $('#popSave').click(); if (e.key==='Escape') closePop(); });
-document.addEventListener('mousedown', e => { if ($('#pop').classList.contains('open') && !e.target.closest('#pop') && !e.target.closest('.folder')) closePop(); });
+function editLink(l, anchor){
+  openPop(anchor, l ? 'Editar link' : 'Novo link', [
+    {key:'name', label:'Nome', value:l?.name||'', ph:'Ex.: Calculadora de vazão'},
+    {key:'addr', label:'Endereço: site, arquivo .html ou pasta', value:l?.addr||'', ph:'https://…  ou  C:\\…\\calc.html  ou  \\\\servidor\\pasta', mono:true}
+  ], v => {
+    if (!v.addr) { toast('Informe o endereço.'); return; }
+    if (l) { Object.assign(l, v); updL(l.id, v); }
+    else {
+      const maxO = links.length ? Math.max(...links.map(x=>x.order||0)) : 0;
+      setDoc(doc(lcol), { name:v.name, addr:v.addr, order:maxO+1, created:serverTimestamp(), updated:serverTimestamp() }).catch(fail);
+    }
+  });
+}
 
-function openFolder(path){
-  try { navigator.clipboard.writeText(path).catch(()=>{}); } catch(_){}
-  if (isMobile) { toast('Endereço copiado: ' + path); return; }
-  const a = document.createElement('a'); a.href = 'abrirpasta:' + encodeURIComponent(path);
+/* ---------- Abrir pasta / arquivo / site ---------- */
+function openTarget(addr){
+  const isUrl = /^https?:\/\//i.test(addr);
+  if (isMobile) {
+    if (isUrl) { window.open(addr, '_blank'); return; }
+    try { navigator.clipboard.writeText(addr).catch(()=>{}); } catch(_){}
+    toast('Endereço copiado: ' + addr); return;
+  }
+  try { navigator.clipboard.writeText(addr).catch(()=>{}); } catch(_){}
+  const a = document.createElement('a'); a.href = 'abrirpasta:' + encodeURIComponent(addr);
   document.body.appendChild(a); a.click(); a.remove();
-  toast('Abrindo pasta… (endereço também copiado)');
+  toast('Abrindo… (endereço também copiado)');
 }
 
-/* ---------- Arrastar para ordenar (mouse e toque) ---------- */
+/* ---------- Arrastar (celular / navegador) ---------- */
 let drag = null;
 list.addEventListener('pointerdown', e => {
   const h = e.target.closest('.handle'); if (!h) return;
   e.preventDefault();
-  drag = { row: h.closest('.task'), handle: h };
+  drag = { row: h.closest('.task') };
   drag.row.classList.add('dragging');
   try { h.setPointerCapture(e.pointerId); } catch(_){}
 });
 list.addEventListener('pointermove', e => {
   if (!drag) return;
   e.preventDefault();
-  const rows = [...list.querySelectorAll('.task')].filter(r => r !== drag.row);
+  const rows = [...list.querySelectorAll('.task:not(.done)')].filter(r => r !== drag.row);
   let before = null;
   for (const r of rows) { const b = r.getBoundingClientRect(); if (e.clientY < b.top + b.height/2) { before = r; break; } }
   if (before) { if (drag.row.nextSibling !== before) list.insertBefore(drag.row, before); }
-  else if (list.lastElementChild !== drag.row) list.appendChild(drag.row);
+  else { const last = rows[rows.length-1]; if (last && last.nextSibling !== drag.row) last.after(drag.row); }
   const lb = list.getBoundingClientRect();
   if (e.clientY < lb.top + 40) list.scrollTop -= 10; else if (e.clientY > lb.bottom - 40) list.scrollTop += 10;
 });
 function endDrag(){
   if (!drag) return;
   const row = drag.row; row.classList.remove('dragging'); drag = null;
-  const ids = [...list.querySelectorAll('.task')].map(r => r.dataset.id);
+  const ids = [...list.querySelectorAll('.task:not(.done)')].map(r => r.dataset.id);
   const byId = Object.fromEntries(tasks.map(t => [t.id, t]));
   const i = ids.indexOf(row.dataset.id), t = byId[row.dataset.id];
+  if (!t || t.done) { render(); return; }
   const prev = i > 0 ? byId[ids[i-1]] : null, next = i < ids.length-1 ? byId[ids[i+1]] : null;
   let o = prev && next ? (prev.order + next.order)/2 : prev ? prev.order + 1 : next ? next.order - 1 : t.order;
   if (o === t.order) { render(); return; }
   if ((prev && Math.abs(o - prev.order) < 1e-6) || (next && Math.abs(o - next.order) < 1e-6)) {
-    // Renumera tudo se os números ficarem apertados demais
-    t.order = o; tasks.sort((a,b)=>a.order-b.order);
+    t.order = o; tasks.sort(byOrder);
     const batch = writeBatch(db);
-    tasks.forEach((x, k) => { x.order = k; batch.update(doc(col, x.id), { order: k }); });
+    tasks.forEach((x, k) => { x.order = k; batch.update(doc(tcol, x.id), { order: k }); });
     batch.commit().catch(fail);
-  } else { t.order = o; upd(t.id, { order: o }); }
-  tasks.sort((a,b)=>a.order-b.order);
+  } else { t.order = o; updT(t.id, { order: o }); }
+  tasks.sort(byOrder);
   render();
 }
 list.addEventListener('pointerup', endDrag);
 list.addEventListener('pointercancel', endDrag);
 
 /* ---------- Configurações ---------- */
-$('#gear').onclick = () => $('#settings').classList.toggle('open');
+$('#gear').onclick = () => { $('#settings').classList.toggle('open'); setTimeout(updateScroll, 50); };
 document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { vis.w = +b.dataset.w; saveVis(); applyVis(); });
 document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { vis.side = b.dataset.side; saveVis(); applyVis(); });
 Object.entries(BGS).forEach(([k,v]) => {
@@ -479,7 +674,8 @@ $('#imgFile').onchange = e => {
 };
 $('#clearImg').onclick = () => { vis.img = null; saveVis(); applyVis(); };
 $('#exportBtn').onclick = () => {
-  const data = tasks.map(({id, text, due, folder, done, order}) => ({id, text, due, folder, done, order}));
+  const data = { tasks: tasks.map(({id,text,due,folder,done,star,order})=>({id,text,due,folder,done,star,order})),
+                 links: links.map(({id,name,addr,order})=>({id,name,addr,order})) };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
   a.download = 'agenda-backup-' + todayStr() + '.json'; a.click();
@@ -488,18 +684,19 @@ $('#importBtn').onclick = () => $('#importFile').click();
 $('#importFile').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   f.text().then(txt => {
-    let arr; try { arr = JSON.parse(txt); } catch(_) { toast('Arquivo inválido.'); return; }
-    if (!Array.isArray(arr)) { toast('Arquivo inválido.'); return; }
-    // Aceita backups desta versão e das versões anteriores (só no computador)
-    const base = tasks.length ? Math.max(...tasks.map(t=>t.order||0)) + 1 : 0;
+    let data; try { data = JSON.parse(txt); } catch(_) { toast('Arquivo inválido.'); return; }
+    const tArr = Array.isArray(data) ? data : (data.tasks || []), lArr = Array.isArray(data) ? [] : (data.links || []);
     const batch = writeBatch(db);
-    arr.forEach((t, k) => batch.set(doc(col), {
+    let base = tasks.length ? Math.max(...tasks.map(t=>t.order||0)) + 1 : 0;
+    tArr.forEach((t, k) => batch.set(doc(tcol), {
       text: t.text ?? [t.title, t.notes].filter(Boolean).join(' — '),
       due: t.due ?? (t.prazo || t.cobranca || ''),
-      folder: t.folder || '', done: !!t.done, order: base + k,
+      folder: t.folder || '', done: !!t.done, star: !!t.star, order: base + k,
       created: serverTimestamp(), updated: serverTimestamp()
     }));
-    batch.commit().then(() => toast(arr.length + ' tarefa(s) importada(s).')).catch(fail);
+    base = links.length ? Math.max(...links.map(l=>l.order||0)) + 1 : 0;
+    lArr.forEach((l, k) => batch.set(doc(lcol), { name: l.name||'', addr: l.addr||'', order: base + k, created: serverTimestamp(), updated: serverTimestamp() }));
+    batch.commit().then(() => toast(`${tArr.length} tarefa(s) e ${lArr.length} link(s) importados.`)).catch(fail);
   });
   e.target.value = '';
 };
